@@ -3,19 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="images/logo-mark.png">
-<title>Bluebirds Counseling</title>
+<title>Bluebirds Counseling &amp; Recovery Solutions | Therapy in Alexandria, VA</title>
+<meta name="description" content="Individual, couples, family, and group therapy and recovery counseling in Alexandria, VA, in person or by telehealth. Book a free consultation.">
+<link rel="canonical" href="https://bluebirdscounseling.com/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bluebirds Counseling &amp; Recovery Solutions">
+<meta property="og:title" content="Bluebirds Counseling &amp; Recovery Solutions | Therapy in Alexandria, VA">
+<meta property="og:description" content="Individual, couples, family, and group therapy and recovery counseling in Alexandria, VA, in person or by telehealth. Book a free consultation.">
+<meta property="og:url" content="https://bluebirdscounseling.com/">
+<meta property="og:image" content="https://bluebirdscounseling.com/images/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,460;0,9..144,560;1,9..144,440&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,460;0,9..144,560;1,9..144,440&family=Work+Sans:wght@400;500;600;700&display=swap');
-
   :root {
     --ink: #0d3436;
     --ink-soft: #3d6567;
-    --ink-faint: #6f9496;
+    --ink-faint: #4d7072;
     --bg: #f7fcfb;
     --surface: #ffffff;
     --surface-alt: #eaf8f5;
-    --accent: #1fa7ae;
+    --accent: #0f767b;
     --accent-ink: #ffffff;
     --accent-sky: #63c6e8;
     --accent-mint: #4bcf9e;
@@ -79,7 +92,7 @@
   .wave-divider {
     display: block;
     width: 100%;
-    height: auto;
+    height: 72px;
     line-height: 0;
   }
   .wave-divider svg { width: 100%; height: 72px; display: block; }
@@ -125,7 +138,7 @@
   }
   .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 22px;
     font-size: 14.5px;
     font-weight: 500;
   }
@@ -167,9 +180,9 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     white-space: nowrap;
   }
-  .btn:focus-visible { outline: 2px solid var(--accent-sky); outline-offset: 2px; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-sky));
+    background: linear-gradient(135deg, var(--accent), #147a94);
     color: var(--accent-ink);
     box-shadow: var(--shadow);
   }
@@ -181,14 +194,54 @@
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  @media (max-width: 860px) {
-    .nav-links { display: none; }
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .menu-toggle svg { width: 22px; height: 22px; }
+  .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+  .nav-links .menu-only { display: none; }
+
+  @media (max-width: 1120px) {
+    .menu-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 32px 24px;
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      font-size: 17px;
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .nav-links .menu-phone { display: block; border-bottom: none; font-weight: 600; color: var(--accent); }
   }
 
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
     nav.wrap { gap: 14px; }
-    .nav-phone { display: none; }
+    .nav-phone, .nav-right .btn { display: none; }
+    .nav-links { padding: 8px 20px 24px; }
+    .nav-links .menu-book { display: flex; justify-content: center; margin-top: 4px; padding: 13px 16px; border: none; color: #ffffff; font-size: 15px; }
     .btn-primary { padding: 11px 16px; font-size: 13.5px; }
   }
 
@@ -196,7 +249,7 @@
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 70px 0 56px;
+    padding: 64px 0 120px;
   }
   .hero::before {
     content: "";
@@ -239,16 +292,17 @@
   }
   .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
   .hero-meta {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
     padding-top: 26px;
     border-top: 1px solid var(--line);
   }
   .hero-meta div { display: flex; flex-direction: column; gap: 3px; }
   .hero-meta .num {
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 18px;
+    line-height: 1.25;
     font-weight: 560;
     color: var(--accent-deep);
   }
@@ -364,13 +418,16 @@
     }
   }
 
-  section { padding: 84px 0; }
+  html { scroll-padding-top: 48px; }
+  h2, h3 { line-height: 1.2; }
+  section { padding: 60px 0; }
+  #contact { padding-bottom: 72px; }
   .section-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 32px;
-    margin-bottom: 48px;
+    margin-bottom: 34px;
   }
   .section-head h2 {
     font-size: clamp(27px, 3vw, 36px);
@@ -426,25 +483,31 @@
   @media (max-width: 760px) {
     .services-grid { grid-template-columns: 1fr; }
     .hero-grid { grid-template-columns: 1fr; }
-    .hero-art { order: -1; max-width: 280px; }
+    .hero { padding: 72px 0 80px; }
+    .hero-grid { gap: 60px; }
+    .hero-art { order: -1; max-width: 200px; }
+    .hero-meta { grid-template-columns: 1fr; gap: 16px; }
+    section { padding: 48px 0; }
     .section-head { flex-direction: column; align-items: flex-start; gap: 14px; }
     .section-head h2, .section-head p { max-width: none; }
   }
 
   /* ---------- Approach (light wave section) ---------- */
   .band {
+    padding: 84px 0;
     position: relative;
-    background: var(--surface-alt);
+    background: linear-gradient(transparent 71px, var(--surface-alt) 71px, var(--surface-alt) calc(100% - 71px), transparent calc(100% - 71px));
     overflow: hidden;
   }
   .band-wave-top, .band-wave-bottom {
     position: absolute;
     left: 0; right: 0;
     width: 100%;
+    height: 72px;
     line-height: 0;
   }
-  .band-wave-top { top: -1px; transform: scaleY(-1); }
-  .band-wave-bottom { bottom: -1px; }
+  .band-wave-top { top: 0; }
+  .band-wave-bottom { bottom: 0; transform: scaleY(-1); }
   .band .wrap { position: relative; padding-top: 28px; padding-bottom: 8px; }
   .band-grid {
     display: grid;
@@ -455,6 +518,7 @@
   .band h2 {
     font-size: clamp(26px, 3vw, 34px);
     max-width: 16ch;
+    margin-top: 12px;
   }
   .band p.lede {
     color: var(--ink-soft);
@@ -571,6 +635,69 @@
     .team-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
+  /* ---------- Soft background glows + curves around the bird ---------- */
+  .glow-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow-field i {
+    position: absolute;
+    width: max(46vw, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate3d(calc(var(--gx, 0) * var(--m) * 1px), calc((var(--gy, 0) * var(--m) + var(--gs, 0) * var(--p)) * 1px), 0);
+  }
+  .glow-field i:nth-child(1) { --m: 34; --p: -90; left: -16vw; top: 22vh; background: radial-gradient(closest-side, rgba(99, 198, 232, 0.26), transparent); }
+  .glow-field i:nth-child(2) { --m: -46; --p: 110; right: -14vw; top: -12vh; background: radial-gradient(closest-side, rgba(75, 207, 158, 0.20), transparent); }
+  .glow-field i:nth-child(3) { --m: 26; --p: -150; right: 4vw; top: 72vh; background: radial-gradient(closest-side, rgba(31, 198, 207, 0.20), transparent); }
+  .hero-grid > div:first-child { position: relative; z-index: 1; }
+  .hero-wing {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 172%;
+    height: 172%;
+    margin: -86% 0 0 -86%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hero-wing .current {
+    transform: scale(1);
+    animation: current-in 1.6s cubic-bezier(.22,1,.36,1) var(--d) backwards;
+    transition: transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .hero-art:hover .current { transform: scale(calc(1 + var(--k) * 0.012)); }
+  .hero-wing .orbit { animation: orbit 50s linear infinite; }
+  .hero-art-inner { animation: bird-in 1s cubic-bezier(.2,1.3,.4,1) backwards; }
+  @keyframes current-in { from { transform: rotate(-110deg) scale(0.6); opacity: 0; } }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes bird-in { from { scale: 0.72; } }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 6px 30px; }
+  .faq-list details + details { border-top: 1px solid var(--line); }
+  .faq-list summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; font-size: 24px; font-weight: 400; line-height: 1; color: var(--accent); }
+  .faq-list details[open] summary::after { content: "\2212"; }
+  .faq-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .faq-list p { margin: 0; padding: 0 40px 20px 0; max-width: 72ch; font-size: 15px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .faq-list a { color: var(--accent); font-weight: 500; }
+  @media (max-width: 600px) { .faq-list { padding: 4px 20px; } .faq-list p { padding-right: 0; } }
+
   /* ---------- Contact / Booking ---------- */
   .contact-wrap {
     display: grid;
@@ -606,8 +733,8 @@
     --mx: 50%;
     --my: 50%;
     background:
-      radial-gradient(640px circle at var(--mx) var(--my), rgba(255,255,255,0.24), transparent 65%),
-      linear-gradient(165deg, var(--accent-sky), var(--accent));
+      radial-gradient(640px circle at var(--mx) var(--my), rgba(255,255,255,0.08), transparent 65%),
+      linear-gradient(165deg, #14718a, var(--accent-deep));
     color: #ffffff;
     padding: 52px 48px;
     display: flex;
@@ -619,7 +746,7 @@
   .contact-panel .eyebrow { color: #ffffff; }
   .contact-panel .eyebrow::before { background: #ffffff; }
   .contact-panel h3 { color: #ffffff; font-size: 22px; margin-top: 10px; }
-  .contact-panel p { position: relative; margin: 0; color: rgba(255,255,255,0.88); font-size: 14.5px; max-width: 36ch; }
+  .contact-panel p { position: relative; margin: 0; color: rgba(255,255,255,0.94); font-size: 14.5px; max-width: 36ch; }
   .contact-panel .btn-primary { position: relative; margin-top: 10px; align-self: flex-start; background: #ffffff; color: var(--accent-deep); box-shadow: none; }
 
   @media (max-width: 860px) {
@@ -629,7 +756,7 @@
   /* ---------- Footer ---------- */
   footer {
     position: relative;
-    background: var(--surface-alt);
+    background: linear-gradient(transparent 71px, var(--surface-alt) 71px);
     overflow: hidden;
   }
   footer .footer-inner {
@@ -651,6 +778,11 @@
     color: var(--ink-faint);
   }
   footer .brand-name { font-size: 15.5px; }
+  .footer-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .portal-link { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .crisis { padding-bottom: 32px; }
+  .crisis p { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+  .crisis a { font-weight: 600; color: var(--accent); }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -658,6 +790,7 @@
 </style>
 </head>
 <body>
+<div class="glow-field" id="glowField" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <nav class="wrap">
@@ -665,19 +798,26 @@
       <img src="images/logo-mark.png" alt="Bluebirds bird mark">
       <span class="brand-name">Bluebirds Counseling<small>and Recovery Solutions</small></span>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#gallery">Gallery</a>
       <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a class="menu-only menu-phone" href="tel:+17032320033">Call (703) 232-0033</a>
+      <a class="menu-only menu-book btn btn-primary" href="https://calendar.app.google/7bZFcBMRzE7X3hVu5" target="_blank" rel="noopener noreferrer">Book Consultation</a>
     </div>
     <div class="nav-right">
       <a class="nav-phone" href="tel:+17032320033">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         (703) 232-0033
       </a>
-      <a class="btn btn-primary" href="https://www.therapyportal.com/p/bluebirds1/" target="_blank" rel="noopener noreferrer">Book a Session</a>
+      <a class="btn btn-primary" href="https://calendar.app.google/7bZFcBMRzE7X3hVu5" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </nav>
 </header>
@@ -690,19 +830,27 @@
         <h1>Steady, compassionate care<br>for the journey <em>forward</em>.</h1>
         <p class="lede">Bluebirds Counseling &amp; Recovery Solutions offers individual, couples, family, and group therapy grounded in trust &mdash; helping you move through hard seasons and build a life that feels like yours again.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://www.therapyportal.com/p/bluebirds1/" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="https://calendar.app.google/7bZFcBMRzE7X3hVu5" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            Book Your First Session
+            Book Consultation
           </a>
           <a class="btn btn-ghost" href="#services">Explore Services</a>
         </div>
         <div class="hero-meta">
-          <div><span class="num">4</span><span class="lbl">Therapy modalities</span></div>
-          <div><span class="num">1:1</span><span class="lbl">Personalized treatment plans</span></div>
-          <div><span class="num">VA &amp; MD</span><span class="lbl">Licensed clinical team</span></div>
+          <div><span class="num">Medicaid &amp; Medicare</span><span class="lbl">Accepted, plus most major commercial plans</span></div>
+          <div><span class="num">Multilingual care</span><span class="lbl">English, Dari, Persian, Urdu, Hindi &amp; Punjabi</span></div>
+          <div><span class="num">Virginia &amp; Maryland</span><span class="lbl">Clinical director licensed in both states</span></div>
         </div>
       </div>
       <div class="hero-art" id="heroArt">
+        <svg class="hero-wing" viewBox="0 0 800 800" aria-hidden="true">
+          <g transform="translate(400 400)">
+            <g class="current" style="--d:0s;--k:0"><g class="orbit" style="animation-duration:110s;animation-direction:normal"><path d="M254.0 0.0 C258.1 48.7 243.8 118.5 213.3 155.0 C182.8 191.5 118.5 208.2 71.1 218.9 C23.7 229.5 -23.7 229.5 -71.1 218.9 C-118.5 208.2 -182.8 191.5 -213.3 155.0 C-243.8 118.5 -258.1 48.7 -254.0 0.0 C-249.9 -48.7 -218.2 -97.6 -188.7 -137.1 C-159.2 -176.6 -121.2 -220.1 -76.9 -236.7 C-32.7 -253.4 32.7 -253.4 76.9 -236.7 C121.2 -220.1 159.2 -176.6 188.7 -137.1 C218.2 -97.6 249.9 -48.7 254.0 0.0Z" fill="#97e5f0" opacity="0.34"/></g></g>
+            <g class="current" style="--d:0.3s;--k:1"><g class="orbit" style="animation-duration:64s;animation-direction:normal"><path d="M91.7 -251.8 A268 268 0 0 1 153.7 219.5 A276.5 276.5 0 0 0 91.7 -251.8Z" fill="#1fc6cf" opacity="0.8"/></g></g>
+            <g class="current" style="--d:0.5s;--k:2"><g class="orbit" style="animation-duration:88s;animation-direction:normal"><path d="M275.3 100.2 A293 293 0 0 1 -188.3 224.5 A303.2 303.2 0 0 0 275.3 100.2Z" fill="#68d3ba" opacity="0.75"/></g></g>
+            <g class="current" style="--d:0.4s;--k:1"><g class="orbit" style="animation-duration:64s;animation-direction:normal"><path d="M-172.3 205.3 A268 268 0 0 1 -189.5 -189.5 A281.6 281.6 0 0 0 -172.3 205.3Z" fill="#1f9c87" opacity="0.55"/></g></g>
+          </g>
+        </svg>
         <div class="hero-art-inner" id="heroArtInner">
           <div class="halo"></div>
           <div class="ring"></div>
@@ -741,14 +889,10 @@
           <p>One-on-one sessions focused on your own history, goals, and pace of healing.</p>
           <div class="tag-list">
             <span class="tag">Trauma &amp; PTSD</span>
-            <span class="tag">Anger Issues</span>
             <span class="tag">Mood Disorders</span>
             <span class="tag">Grief &amp; Loss</span>
             <span class="tag">Military &amp; Deployment Transitions</span>
-            <span class="tag">Self-Esteem Building</span>
             <span class="tag">Refugee &amp; Resettlement</span>
-            <span class="tag">Life Transitions</span>
-            <span class="tag">Substance Use</span>
           </div>
         </article>
 
@@ -774,7 +918,6 @@
             <span class="tag">Blended Family Adjustment</span>
             <span class="tag">Sibling Relationships</span>
             <span class="tag">Co-Parenting</span>
-            <span class="tag">Conflict Resolution</span>
           </div>
         </article>
 
@@ -800,7 +943,6 @@
             <span class="tag">Relapse Prevention</span>
             <span class="tag">Co-Occurring Disorders</span>
             <span class="tag">MAT Support</span>
-            <span class="tag">Family Education</span>
             <span class="tag">Aftercare Planning</span>
           </div>
         </article>
@@ -823,7 +965,7 @@
 
   <section class="band" id="approach">
     <svg class="band-wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,0 L0,0 Z" fill="var(--bg)"/>
+      <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,80 L0,80 Z" fill="var(--surface-alt)"/>
     </svg>
     <div class="wrap band-grid">
       <div>
@@ -847,7 +989,7 @@
       </div>
     </div>
     <svg class="band-wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,0 L0,0 Z" fill="var(--bg)"/>
+      <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,80 L0,80 Z" fill="var(--surface-alt)"/>
     </svg>
   </section>
 
@@ -861,13 +1003,13 @@
         <p>From community health fairs to support-group workshops, Bluebirds shows up where Alexandria gathers.</p>
       </div>
       <div class="gallery-grid">
-        <figure class="big"><img src="images/gallery-1.jpg" alt="Bluebirds team member laughing with a community member at an outreach event"></figure>
-        <figure><img src="images/gallery-2.jpg" alt="Bluebirds staff sharing a laugh with a visitor at an outdoor event"></figure>
-        <figure><img src="images/gallery-3.jpg" alt="Bluebirds information table at a community festival"></figure>
-        <figure class="wide"><img src="images/gallery-4.jpg" alt="Handing a wellness brochure to a visitor at an indoor workshop"></figure>
-        <figure><img class="zoom-face" src="images/gallery-5.jpg" alt="Greeting a visitor at the Bluebirds outreach table"></figure>
-        <figure><img src="images/gallery-6.jpg" alt="Conversation at an indoor Bluebirds support workshop"></figure>
-        <figure class="wide"><img src="images/gallery-8.jpg" alt="Bluebirds branded pins and logo card from a community event giveaway"></figure>
+        <figure class="big"><img src="images/gallery-1.jpg" alt="Bluebirds team member laughing with a visitor in a floral jacket and green headscarf" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/gallery-2.jpg" alt="Bluebirds staff sharing a laugh with a visitor at an outdoor event" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/gallery-3.jpg" alt="Bluebirds team member handing a card to a visitor at an outdoor community festival" loading="lazy" decoding="async"></figure>
+        <figure class="wide"><img src="images/gallery-4.jpg" alt="Bluebirds team member beside a poster listing the practice&rsquo;s counseling services" loading="lazy" decoding="async"></figure>
+        <figure><img class="zoom-face" src="images/gallery-5.jpg" alt="Bluebirds team member seated at the Bluebirds table at an outdoor festival" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/gallery-6.jpg" alt="Bluebirds team member talking with a visitor at an indoor community event" loading="lazy" decoding="async"></figure>
+        <figure class="wide"><img src="images/gallery-8.jpg" alt="Bluebirds team member talking with a visitor across an outdoor information table" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
@@ -876,36 +1018,78 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Our Clinicians</div>
+          <div class="eyebrow">Our Team</div>
           <h2>A team of professionals</h2>
         </div>
-        <p>Meet the people behind Bluebirds &mdash; every session is led by a licensed clinician you can build real trust with.</p>
+        <p>Meet the people behind Bluebirds &mdash; a caring, culturally responsive team you can build real trust with.</p>
       </div>
       <div class="team-grid">
         <a class="team-card" href="team.html#leila-kandahari">
-          <div class="team-photo"><img src="images/team-leila.jpg" alt="Leila Kandahari"></div>
+          <div class="team-photo"><img src="images/team-leila.jpg" alt="Leila Kandahari" loading="lazy" decoding="async"></div>
           <h3>Leila Kandahari</h3>
           <div class="role">Founder &amp; Clinical Director</div>
           <span class="view-bio">View bio &rarr;</span>
         </a>
         <a class="team-card" href="team.html#zhila-qandahari">
-          <div class="team-photo"><img src="images/team-zhila.jpg" alt="Zhila Qandahari"></div>
+          <div class="team-photo"><img src="images/team-zhila.jpg" alt="Zhila Qandahari" loading="lazy" decoding="async"></div>
           <h3>Zhila Qandahari</h3>
           <div class="role">Therapist</div>
           <span class="view-bio">View bio &rarr;</span>
         </a>
         <a class="team-card" href="team.html#ammal-mahmood">
-          <div class="team-photo"><img src="images/team-ammal.jpg" alt="Ammal Mahmood"></div>
+          <div class="team-photo"><img src="images/team-ammal.jpg" alt="Ammal Mahmood" loading="lazy" decoding="async"></div>
           <h3>Ammal Mahmood</h3>
           <div class="role">Therapist</div>
           <span class="view-bio">View bio &rarr;</span>
         </a>
         <a class="team-card" href="team.html#arsalan-noori">
-          <div class="team-photo"><img src="images/team-arsalan.jpg" alt="Arsalan Noori"></div>
+          <div class="team-photo"><img src="images/team-arsalan.jpg" alt="Arsalan Noori" loading="lazy" decoding="async"></div>
           <h3>Arsalan Noori</h3>
-          <div class="role">IT &amp; Operations Coordinator</div>
+          <div class="role">Operations Manager</div>
           <span class="view-bio">View bio &rarr;</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Common Questions</div>
+          <h2>Before you reach out.</h2>
+        </div>
+        <p>Don&rsquo;t see your question here? Call or email us and we&rsquo;ll be glad to help.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I book a consultation?</summary>
+          <p>Choose a time on our <a href="https://calendar.app.google/7bZFcBMRzE7X3hVu5" target="_blank" rel="noopener noreferrer">online booking page</a>, call <a href="tel:+17032320033">(703) 232-0033</a>, or email <a href="mailto:admin@bluebirdscounseling.com">admin@bluebirdscounseling.com</a>.</p>
+        </details>
+        <details>
+          <summary>Is the consultation free?</summary>
+          <p>Yes. Your consultation is free.</p>
+        </details>
+        <details>
+          <summary>How do I know which clinician is right for me?</summary>
+          <p>You don&rsquo;t need to decide on your own. Tell us what you&rsquo;re looking for, and we&rsquo;ll match you with the clinician best suited to your goals. You can also <a href="team.html">read our team&rsquo;s bios</a>.</p>
+        </details>
+        <details>
+          <summary>Do you take insurance?</summary>
+          <p>Yes. We accept Medicaid, Medicare, and most major commercial insurance plans. To ask about your specific plan or costs, call or email us before your first visit.</p>
+        </details>
+        <details>
+          <summary>What languages do you offer care in?</summary>
+          <p>Our clinicians offer care in English, Dari, Persian, Urdu, Hindi, and Punjabi. Let us know your preference when you reach out.</p>
+        </details>
+        <details>
+          <summary>Do you offer telehealth?</summary>
+          <p>Yes. We offer telehealth as well as in-person sessions at our Alexandria office. Let us know which you prefer when you reach out.</p>
+        </details>
+        <details>
+          <summary>Where are you located?</summary>
+          <p>Our office is at 5250 Cherokee Ave, Ste 300 B-2, Alexandria, VA 22312.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -916,7 +1100,7 @@
         <div class="contact-copy">
           <div class="eyebrow">Schedule &amp; Heal</div>
           <h2>Take the first step toward growth.</h2>
-          <p>Reaching out is often the hardest part of the journey &mdash; and the most important. Call, email, or stop by our Alexandria office to book your first session.</p>
+          <p>Reaching out is often the hardest part of the journey &mdash; and the most important. Call, email, or stop by our Alexandria office to book your consultation.</p>
           <div class="contact-list">
             <a href="tel:+17032320033">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -938,11 +1122,11 @@
         </div>
         <div class="contact-panel" id="contactPanel">
           <div class="eyebrow">Ready When You Are</div>
-          <h3>Book your first session</h3>
-          <p>New clients can call or email to find a time that works. We&rsquo;ll match you with the clinician best suited to your goals.</p>
-          <a class="btn btn-primary" href="https://www.therapyportal.com/p/bluebirds1/" target="_blank" rel="noopener noreferrer">
+          <h3>Book your consultation</h3>
+          <p>Your consultation is free. Pick a time online, or call or email us if you&rsquo;d rather talk first. We&rsquo;ll match you with the clinician best suited to your goals.</p>
+          <a class="btn btn-primary" href="https://calendar.app.google/7bZFcBMRzE7X3hVu5" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            Request a Session
+            Book Consultation
           </a>
         </div>
       </div>
@@ -952,16 +1136,46 @@
 
 <footer>
   <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,0 L0,0 Z" fill="var(--bg)"/>
+    <path d="M0,40 C 240,0 480,70 720,35 C 960,0 1200,60 1440,25 L1440,80 L0,80 Z" fill="var(--surface-alt)"/>
   </svg>
   <div class="footer-inner wrap footer-row">
     <a class="brand" href="#top">
       <img src="images/logo-mark.png" alt="Bluebirds bird mark">
       <span class="brand-name">Bluebirds Counseling &amp; Recovery Solutions</span>
     </a>
-    <span class="fine">&copy; 2026 Bluebirds Counseling &amp; Recovery Solutions &middot; Alexandria, VA</span>
+    <div class="footer-end">
+      <a class="portal-link" href="https://www.therapyportal.com/p/bluebirds1/" target="_blank" rel="noopener noreferrer">Client Portal</a>
+      <span class="fine">&copy; 2026 Bluebirds Counseling &amp; Recovery Solutions &middot; Alexandria, VA</span>
+    </div>
+  </div>
+  <div class="wrap crisis">
+    <p><strong>In crisis?</strong> Call or text <a href="tel:988">988</a> for the Suicide &amp; Crisis Lifeline, available 24/7. In an emergency, call <a href="tel:911">911</a>.</p>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var toggle = document.getElementById('menuToggle');
+    var links = document.getElementById('navLinks');
+    if (!toggle || !links) return;
+    function setOpen(open) {
+      links.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('header')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+  })();
+</script>
 
 <script>
   (function () {
@@ -1035,6 +1249,40 @@
       panel.style.setProperty('--mx', '50%');
       panel.style.setProperty('--my', '50%');
     });
+  })();
+</script>
+
+<script>
+  /* Background glows: they ease toward the pointer and shift with scrolling,
+     and stay still the rest of the time. */
+  (function () {
+    var field = document.getElementById('glowField');
+    if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var now = { x: 0, y: 0, s: 0 }, to = { x: 0, y: 0, s: 0 }, raf = null;
+
+    function step() {
+      var moving = false;
+      ['x', 'y', 's'].forEach(function (k) {
+        var d = to[k] - now[k];
+        if (Math.abs(d) > 0.002) { now[k] += d * 0.05; moving = true; } else { now[k] = to[k]; }
+        field.style.setProperty('--g' + k, now[k].toFixed(4));
+      });
+      raf = moving ? requestAnimationFrame(step) : null;
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(step); }
+    function onScroll() {
+      to.s = Math.sin(window.scrollY / 900);
+      wake();
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      to.x = e.clientX / window.innerWidth * 2 - 1;
+      to.y = e.clientY / window.innerHeight * 2 - 1;
+      wake();
+    }, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   })();
 </script>
 
