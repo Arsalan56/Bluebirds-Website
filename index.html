@@ -581,8 +581,8 @@
   /* ---------- Team ---------- */
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
   }
   .team-card {
     display: block;
@@ -631,8 +631,12 @@
   }
   .team-card:hover .view-bio, .team-card:focus-visible .view-bio { color: var(--accent); }
 
-  @media (max-width: 860px) {
-    .team-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 1040px) {
+    .team-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+    .team-card { flex: 0 0 calc((100% - 36px) / 3); }
+  }
+  @media (max-width: 600px) {
+    .team-card { flex-basis: calc((100% - 18px) / 2); }
   }
 
   /* ---------- Soft background glows + curves around the bird ---------- */
@@ -815,7 +819,8 @@
     "Persian",
     "Urdu",
     "Hindi",
-    "Punjabi"
+    "Punjabi",
+    "Twi"
   ],
   "founder": {
     "@type": "Person",
@@ -841,6 +846,12 @@
       "name": "Ammal Mahmood",
       "jobTitle": "Therapist",
       "url": "https://bluebirdscounseling.com/team.html#ammal-mahmood"
+    },
+    {
+      "@type": "Person",
+      "name": "Emmanuel Nyamesem",
+      "jobTitle": "Therapist",
+      "url": "https://bluebirdscounseling.com/team.html#emmanuel-nyamesem"
     }
   ],
   "hasOfferCatalog": {
@@ -943,7 +954,7 @@
         </div>
         <div class="hero-meta">
           <div><span class="num">Medicaid &amp; Medicare</span><span class="lbl">Accepted, plus most major commercial plans</span></div>
-          <div><span class="num">Multilingual care</span><span class="lbl">English, Dari, Persian, Urdu, Hindi &amp; Punjabi</span></div>
+          <div><span class="num">Multilingual care</span><span class="lbl">English, Dari, Persian, Urdu, Hindi, Punjabi &amp; Twi</span></div>
           <div><span class="num">Virginia &amp; Maryland</span><span class="lbl">Clinical director licensed in both states</span></div>
         </div>
       </div>
@@ -1147,6 +1158,12 @@
           <div class="role">Therapist</div>
           <span class="view-bio">View bio &rarr;</span>
         </a>
+        <a class="team-card" href="team.html#emmanuel-nyamesem">
+          <div class="team-photo"><img src="images/team-emmanuel.jpg" alt="Emmanuel Nyamesem" loading="lazy" decoding="async"></div>
+          <h3>Emmanuel Nyamesem</h3>
+          <div class="role">Therapist</div>
+          <span class="view-bio">View bio &rarr;</span>
+        </a>
         <a class="team-card" href="team.html#arsalan-noori">
           <div class="team-photo"><img src="images/team-arsalan.jpg" alt="Arsalan Noori" loading="lazy" decoding="async"></div>
           <h3>Arsalan Noori</h3>
@@ -1185,7 +1202,7 @@
         </details>
         <details>
           <summary>What languages do you offer care in?</summary>
-          <p>Our clinicians offer care in English, Dari, Persian, Urdu, Hindi, and Punjabi. Let us know your preference when you reach out.</p>
+          <p>Our clinicians offer care in English, Dari, Persian, Urdu, Hindi, Punjabi, and Twi. Let us know your preference when you reach out.</p>
         </details>
         <details>
           <summary>Do you offer telehealth?</summary>
